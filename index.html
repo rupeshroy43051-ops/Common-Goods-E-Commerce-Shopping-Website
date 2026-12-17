@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Thoughtful finds for slower, better living. Shop everyday objects, good design, and little things worth keeping.">
+  <title>Common Goods — thoughtful things, found here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f8f5;
+      --white: #fff;
+      --ink: #20342e;
+      --muted: #737d75;
+      --line: #e8e9e3;
+      --green: #355a47;
+      --green-dark: #284736;
+      --lime: #d9e86a;
+      --coral: #e87b61;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', 'Segoe UI', sans-serif;
+      --page: 1320px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .announcement { min-height: 34px; display: flex; justify-content: center; align-items: center; background: var(--green); color: white; font-size: 11px; letter-spacing: .3px; text-align: center; padding: 7px 16px; }
+    .announcement strong { color: var(--lime); font-weight: 600; }
+    .header { position: sticky; top: 0; z-index: 20; background: rgb(248 248 245 / 96%); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .header-main { max-width: var(--page); min-height: 76px; margin: auto; padding: 0 42px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+    .wordmark { justify-self: start; font-family: var(--serif); font-size: 25px; font-weight: 700; letter-spacing: -.5px; }
+    .wordmark span { color: var(--coral); }
+    .search { height: 40px; width: min(390px, 40vw); display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid #e0e2db; border-radius: 3px; background: white; color: var(--muted); }
+    .search svg { flex: 0 0 auto; }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .search input::placeholder { color: #929991; }
+    .header-actions { justify-self: end; display: flex; align-items: center; gap: 20px; }
+    .text-button, .icon-button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .text-button { font-size: 12px; font-weight: 600; }
+    .cart-count { min-width: 19px; height: 19px; display: inline-grid; place-items: center; padding: 0 5px; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 10px; }
+    .category-nav { max-width: var(--page); height: 42px; margin: auto; padding: 0 42px; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 48px); }
+    .category-nav button { height: 100%; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #657069; font-size: 11px; cursor: pointer; }
+    .category-nav button:hover, .category-nav button.active { border-bottom-color: var(--coral); color: var(--ink); }
+    .page { max-width: var(--page); margin: auto; padding: 0 42px 72px; }
+    .hero { position: relative; min-height: 350px; margin: 25px 0 42px; overflow: hidden; background: #e7e8d9; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+    .hero::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgb(29 44 34 / 72%) 0%, rgb(29 44 34 / 48%) 36%, rgb(29 44 34 / 0%) 76%); }
+    .hero-copy { position: relative; z-index: 1; width: min(490px, 60%); padding: 57px 0 55px 58px; color: white; animation: reveal .6s ease both; }
+    .eyebrow { margin: 0 0 16px; color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.08; letter-spacing: 0; }
+    .hero-copy > p:not(.eyebrow) { max-width: 330px; margin: 16px 0 23px; color: rgb(255 255 255 / 87%); font-size: 13px; line-height: 1.7; }
+    .primary-button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; border-radius: 2px; background: var(--lime); color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+    .primary-button:hover { background: white; transform: translateY(-1px); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
+    .section-heading h2 { margin: 0; font-family: var(--serif); font-size: 29px; font-weight: 500; letter-spacing: 0; }
+    .result-count { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .sort-control { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .sort-control select { min-height: 35px; padding: 0 28px 0 10px; border: 1px solid var(--line); border-radius: 2px; background: white; color: var(--ink); outline-color: var(--green); font-size: 11px; cursor: pointer; }
+    .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 19px; }
+    .product { min-width: 0; animation: reveal .4s ease both; }
+    .product-image-wrap { position: relative; aspect-ratio: 4 / 4.6; overflow: hidden; background: #eeeee9; }
+    .product-image { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .product:hover .product-image { transform: scale(1.045); }
+    .product-tag { position: absolute; top: 11px; left: 11px; padding: 6px 8px; background: var(--paper); color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+    .quick-add { position: absolute; right: 10px; bottom: 10px; left: 10px; min-height: 40px; border: 0; background: var(--white); color: var(--ink); font-size: 11px; font-weight: 700; opacity: 0; transform: translateY(6px); cursor: pointer; transition: opacity .2s, transform .2s, background .2s; }
+    .product:hover .quick-add, .quick-add:focus-visible { opacity: 1; transform: translateY(0); }
+    .quick-add:hover { background: var(--lime); }
+    .product-info { padding-top: 12px; }
+    .product-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .product-name { margin: 0; font-size: 12px; font-weight: 600; }
+    .product-price { flex: 0 0 auto; font-size: 12px; font-weight: 700; }
+    .product-detail { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .empty-state { grid-column: 1 / -1; padding: 64px 16px; text-align: center; }
+    .empty-state h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 25px; font-weight: 500; }
+    .empty-state p { margin: 0; color: var(--muted); font-size: 12px; }
+    .value-strip { margin-top: 58px; padding: 23px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; }
+    .value-strip strong { display: block; font-size: 11px; }
+    .value-strip span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .footer { margin-top: 50px; display: flex; justify-content: space-between; align-items: start; gap: 24px; }
+    .footer .wordmark { font-size: 21px; }
+    .footer-note { margin: 7px 0 0; color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 20px; color: var(--muted); font-size: 10px; }
+    .overlay { position: fixed; z-index: 40; inset: 0; background: rgb(20 31 25 / 40%); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(430px, 100%); padding: 25px; display: flex; flex-direction: column; background: var(--paper); transform: translateX(100%); transition: transform .28s ease; }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+    .drawer-heading h2 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 500; }
+    .icon-button { width: 38px; min-height: 38px; border: 1px solid var(--line); background: white; }
+    .cart-items { flex: 1; overflow: auto; }
+    .cart-empty { padding: 50px 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 76px 1fr auto; gap: 13px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .cart-item img { width: 76px; height: 88px; object-fit: cover; background: #eeeee9; }
+    .cart-item h3 { margin: 3px 0 6px; font-size: 12px; }
+    .cart-item p { margin: 0; color: var(--muted); font-size: 11px; }
+    .quantity { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .quantity button, .remove-item { padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .quantity button { width: 22px; height: 22px; border: 1px solid var(--line); background: white; }
+    .quantity span { font-size: 11px; }
+    .remove-item { color: var(--muted); font-size: 10px; }
+    .cart-summary { padding-top: 17px; border-top: 1px solid var(--line); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 12px; }
+    .summary-row.total { font-size: 14px; font-weight: 700; }
+    .shipping-note { margin: 0 0 16px; color: var(--muted); font-size: 10px; }
+    .checkout-button { width: 100%; min-height: 46px; border: 0; background: var(--green); color: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .checkout-button:hover { background: var(--green-dark); }
+    .checkout-button:disabled { background: #a4aca5; cursor: not-allowed; }
+    .modal-wrap { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 18px; background: rgb(20 31 25 / 48%); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .modal-wrap.open { opacity: 1; visibility: visible; }
+    .checkout-modal { position: relative; width: min(440px, 100%); padding: 29px; background: var(--paper); transform: translateY(8px); transition: transform .2s; }
+    .modal-wrap.open .checkout-modal { transform: translateY(0); }
+    .modal-close { position: absolute; top: 15px; right: 15px; }
+    .checkout-modal h2 { margin: 0 30px 8px 0; font-family: var(--serif); font-size: 27px; font-weight: 500; }
+    .checkout-modal > p { margin: 0 0 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .checkout-form { display: grid; gap: 13px; }
+    .checkout-form label { display: grid; gap: 6px; font-size: 10px; font-weight: 700; }
+    .checkout-form input { width: 100%; min-height: 40px; padding: 0 11px; border: 1px solid #dfe1da; border-radius: 2px; background: white; outline-color: var(--green); font-size: 12px; }
+    .account-switch { margin: 18px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+    .account-switch button { padding: 0; border: 0; background: transparent; color: var(--green); font-size: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .account-note { margin: 0 0 17px; padding: 10px 11px; background: #eef0e5; color: #56624e; font-size: 10px; line-height: 1.5; }
+    .form-error { margin: -2px 0 0; color: #a63f32; font-size: 11px; }
+    .confirmation { padding: 23px 0 5px; text-align: center; }
+    .confirmation-mark { width: 43px; height: 43px; margin: 0 auto 13px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); font-size: 19px; }
+    .confirmation h2 { margin: 0 0 8px; }
+    .confirmation p { color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .toast { position: fixed; z-index: 70; right: 20px; bottom: 20px; padding: 13px 17px; background: var(--green); color: white; font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @keyframes reveal { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 850px) {
+      .header-main { padding: 0 23px; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px; }
+      .header-actions { gap: 12px; }
+      .account-label { display: none; }
+      .category-nav { justify-content: flex-start; overflow: auto; padding: 0 23px; gap: 27px; scrollbar-width: none; }
+      .category-nav::-webkit-scrollbar { display: none; }
+      .page { padding-right: 23px; padding-left: 23px; }
+      .products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 15px; }
+      .hero-copy { padding-left: 38px; }
+    }
+    @media (max-width: 580px) {
+      .announcement { min-height: 31px; font-size: 10px; }
+      .header-main { min-height: 66px; padding: 0 16px; grid-template-columns: 1fr auto; gap: 0; }
+      .wordmark { font-size: 23px; }
+      .search { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 36px; margin: 0 0 11px; }
+      .header-actions { grid-column: 2; grid-row: 1; gap: 13px; }
+      .text-button { font-size: 11px; }
+      .category-nav { height: 39px; padding: 0 16px; gap: 24px; }
+      .page { padding: 0 16px 48px; }
+      .hero { min-height: 370px; margin: 18px 0 33px; }
+      .hero-image { object-position: 62% center; }
+      .hero::after { background: linear-gradient(90deg, rgb(29 44 34 / 76%), rgb(29 44 34 / 50%) 60%, rgb(29 44 34 / 9%)); }
+      .hero-copy { width: 88%; padding: 48px 0 42px 23px; }
+      h1 { font-size: 39px; }
+      .hero-copy > p:not(.eyebrow) { max-width: 260px; font-size: 12px; }
+      .section-heading { align-items: end; margin-bottom: 16px; }
+      .section-heading h2 { font-size: 25px; }
+      .result-count { font-size: 10px; }
+      .sort-control { gap: 5px; font-size: 10px; }
+      .sort-control select { min-height: 32px; padding-left: 7px; font-size: 10px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 11px; }
+      .product-image-wrap { aspect-ratio: 4 / 4.8; }
+      .product-tag { top: 8px; left: 8px; padding: 5px 6px; font-size: 8px; }
+      .quick-add { right: 7px; bottom: 7px; left: 7px; min-height: 36px; opacity: 1; transform: none; font-size: 10px; }
+      .product-info { padding-top: 9px; }
+      .product-title-line { align-items: start; gap: 4px; }
+      .product-name, .product-price { font-size: 10px; }
+      .product-detail { font-size: 9px; }
+      .value-strip { margin-top: 40px; padding: 18px 0; gap: 8px; }
+      .value-strip strong { font-size: 9px; }
+      .value-strip span { font-size: 9px; line-height: 1.5; }
+      .footer { margin-top: 35px; flex-direction: column; }
+      .footer-links { gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little something extra: <strong>&nbsp;free shipping on orders over $75</strong></div>
+  <header class="header">
+    <div class="header-main">
+      <a class="wordmark" href="#top" aria-label="Common Goods home">common<span>.</span></a>
+      <label class="search" aria-label="Search products">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="searchInput" type="search" placeholder="Search the good stuff" autocomplete="off">
+      </label>
+      <div class="header-actions">
+        <button class="text-button" id="accountButton" type="button" aria-label="Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+          <span class="account-label">Account</span>
+        </button>
+        <button class="text-button" id="cartOpen" type="button" aria-label="Open shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="account-label">Bag</span><span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="category-nav" aria-label="Shop categories" id="categoryNav">
+      <button class="active" type="button" data-category="All">Everything</button>
+      <button type="button" data-category="Home">Home</button>
+      <button type="button" data-category="Wear">Wear</button>
+      <button type="button" data-category="Carry">Carry</button>
+      <button type="button" data-category="Care">Care</button>
+      <button type="button" data-category="Objects">Objects</button>
+    </nav>
+  </header>
+  <main class="page" id="top">
+    <section class="hero" aria-label="The everyday edit">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85" alt="Sunlit, thoughtfully furnished living room">
+      <div class="hero-copy">
+        <p class="eyebrow">A slower kind of shopping</p>
+        <h1>Good things.<br>Good for living.</h1>
+        <p>Everyday objects, considered carefully. Made to be used, loved, and kept around.</p>
+        <a class="primary-button" href="#shop">Meet your new favorites <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </section>
+    <section id="shop" aria-labelledby="shopTitle">
+      <div class="section-heading">
+        <div><h2 id="shopTitle">The everyday edit</h2><p class="result-count" id="resultCount">Thoughtful finds, all in one place.</p></div>
+        <label class="sort-control">Sort by
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="products" id="products" aria-live="polite"></div>
+    </section>
+    <section class="value-strip" aria-label="Our shop values">
+      <div><strong>Made to last</strong><span>Fewer, better everyday things</span></div>
+      <div><strong>Thoughtfully sourced</strong><span>Good materials, considered makers</span></div>
+      <div><strong>Kind on the planet</strong><span>Small steps, lighter footprints</span></div>
+    </section>
+    <footer class="footer">
+      <div><a class="wordmark" href="#top">common<span>.</span></a><p class="footer-note">Everyday, a little more considered. &copy; 2026 Common Goods.</p></div>
+      <nav class="footer-links" aria-label="Footer"><a href="#shop">Shop all</a><a href="mailto:hello@commongoods.example">Get in touch</a></nav>
+    </footer>
+  </main>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="drawer-heading"><h2>Your bag <span id="drawerCount"></span></h2><button class="icon-button" id="cartClose" type="button" aria-label="Close shopping bag"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg></button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <p class="shipping-note" id="shippingNote"></p>
+      <div class="summary-row total"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <button class="checkout-button" id="checkoutButton" type="button" disabled>Continue to checkout</button>
+    </div>
+  </aside>
+  <div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="checkout-modal">
+      <button class="icon-button modal-close" id="modalClose" type="button" aria-label="Close checkout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg></button>
+      <div id="checkoutContent"><h2 id="checkoutTitle">Almost yours.</h2><p>This is a demo checkout. Add your details to place a sample order; no payment will be taken.</p>
+        <form class="checkout-form" id="checkoutForm">
+          <label for="customerName">Your name<input id="customerName" name="name" autocomplete="name" required placeholder="Sam Taylor"></label>
+          <label for="customerEmail">Email address<input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="sam@example.com"></label>
+          <label for="customerAddress">Shipping address<input id="customerAddress" name="address" autocomplete="street-address" required placeholder="Street and city"></label>
+          <button class="checkout-button" type="submit" id="placeOrderButton">Place sample order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal-wrap" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="checkout-modal">
+      <button class="icon-button modal-close" id="accountClose" type="button" aria-label="Close account"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg></button>
+      <div id="accountContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      { id: 'mug', name: 'Sunday Ceramic Mug', category: 'Home', detail: 'Hand-thrown stoneware · Chalk', price: 28, tag: 'Bestseller', image: 'photo-1514228742587-6b1558fcca3d' },
+      { id: 'tote', name: 'Market Day Tote', category: 'Carry', detail: 'Recycled cotton · Moss', price: 36, tag: 'Good pick', image: 'photo-1544816155-12df9643f363' },
+      { id: 'throw', name: 'Slow Morning Throw', category: 'Home', detail: 'Organic cotton · Natural', price: 88, tag: 'Made to keep', image: 'photo-1600210492486-724fe5c67fb0' },
+      { id: 'bottle', name: 'Everyday Water Bottle', category: 'Carry', detail: 'Insulated steel · Soft sage', price: 32, tag: '', image: 'photo-1602143407151-7111542de6e8' },
+      { id: 'soap', name: 'Garden Hand Soap', category: 'Care', detail: 'Botanical oils · 300 ml', price: 18, tag: 'Small batch', image: 'photo-1608571423902-eed4a5ad8108' },
+      { id: 'shirt', name: 'Sunday Linen Shirt', category: 'Wear', detail: 'European linen · Oat', price: 74, tag: '', image: 'photo-1598033129183-c4f50c736f10' },
+      { id: 'candle', name: 'Window Light Candle', category: 'Objects', detail: 'Soy wax · Cedar & fig', price: 26, tag: 'A little favorite', image: 'photo-1603006905003-be475563bc59' },
+      { id: 'bowl', name: 'Everyday Serving Bowl', category: 'Home', detail: 'Hand-glazed ceramic · Olive', price: 42, tag: '', image: 'photo-1490312278390-ab64016e0aa9' }
+    ];
+    const photoUrl = (id, width = 720) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
+    const money = amount => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+    const productsEl = document.getElementById('products');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    let activeCategory = 'All';
+    let cart = {};
+    try { cart = JSON.parse(localStorage.getItem('common-goods-cart') || '{}') || {}; } catch { cart = {}; }
+
+    function renderProducts() {
+      let visible = products.filter(product => activeCategory === 'All' || product.category === activeCategory);
+      const query = searchInput.value.trim().toLowerCase();
+      if (query) visible = visible.filter(product => `${product.name} ${product.category} ${product.detail}`.toLowerCase().includes(query));
+      if (sortSelect.value === 'low') visible.sort((a, b) => a.price - b.price);
+      if (sortSelect.value === 'high') visible.sort((a, b) => b.price - a.price);
+      if (sortSelect.value === 'name') visible.sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById('resultCount').textContent = query || activeCategory !== 'All' ? `${visible.length} ${visible.length === 1 ? 'find' : 'finds'} to explore` : 'Thoughtful finds, all in one place.';
+      if (!visible.length) {
+        productsEl.innerHTML = '<div class="empty-state"><h3>No finds this time.</h3><p>Try a different search or browse everything.</p></div>';
+        return;
+      }
+      productsEl.innerHTML = visible.map((product, index) => `
+        <article class="product" style="animation-delay:${Math.min(index * 45, 270)}ms">
+          <div class="product-image-wrap">
+            <img class="product-image" src="${photoUrl(product.image)}" alt="${product.name}" loading="lazy">
+            ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ''}
+            <button class="quick-add" type="button" data-add="${product.id}" aria-label="Add ${product.name} to bag">Add to bag &nbsp; +</button>
+          </div>
+          <div class="product-info"><div class="product-title-line"><h3 class="product-name">${product.name}</h3><span class="product-price">${money(product.price)}</span></div><p class="product-detail">${product.detail}</p></div>
+        </article>`).join('');
+    }
+
+    function saveCart() {
+      localStorage.setItem('common-goods-cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = products.filter(product => cart[product.id] > 0);
+      const count = entries.reduce((sum, product) => sum + cart[product.id], 0);
+      const subtotal = entries.reduce((sum, product) => sum + product.price * cart[product.id], 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('drawerCount').textContent = count ? `(${count})` : '';
+      document.getElementById('cartSubtotal').textContent = money(subtotal);
+      document.getElementById('shippingNote').textContent = subtotal >= 75 ? 'Nice. Shipping is on us.' : `You're ${money(75 - subtotal)} away from free shipping.`;
+      document.getElementById('checkoutButton').disabled = count === 0;
+      document.getElementById('cartItems').innerHTML = entries.length ? entries.map(product => `
+        <article class="cart-item">
+          <img src="${photoUrl(product.image, 180)}" alt="${product.name}">
+          <div><h3>${product.name}</h3><p>${money(product.price)}</p><div class="quantity"><button type="button" data-quantity="${product.id}" data-change="-1" aria-label="Remove one ${product.name}">−</button><span>${cart[product.id]}</span><button type="button" data-quantity="${product.id}" data-change="1" aria-label="Add one ${product.name}">+</button></div></div>
+          <button class="remove-item" type="button" data-remove="${product.id}" aria-label="Remove ${product.name}">Remove</button>
+        </article>`).join('') : '<p class="cart-empty">Your bag is waiting for something good.</p>';
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function setCartOpen(open) {
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+      document.getElementById('overlay').classList.toggle('open', open);
+      document.getElementById('cartDrawer').setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) document.getElementById('cartClose').focus();
+    }
+
+    document.getElementById('categoryNav').addEventListener('click', event => {
+      const button = event.target.closest('[data-category]');
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      document.querySelectorAll('#categoryNav button').forEach(item => item.classList.toggle('active', item === button));
+      renderProducts();
+    });
+    searchInput.addEventListener('input', renderProducts);
+    sortSelect.addEventListener('change', renderProducts);
+    productsEl.addEventListener('click', event => {
+      const button = event.target.closest('[data-add]');
+      if (!button) return;
+      const product = products.find(item => item.id === button.dataset.add);
+      cart[product.id] = (cart[product.id] || 0) + 1;
+      saveCart();
+      showToast(`${product.name} added to your bag`);
+    });
+    document.getElementById('cartItems').addEventListener('click', event => {
+      const quantityButton = event.target.closest('[data-quantity]');
+      const removeButton = event.target.closest('[data-remove]');
+      if (quantityButton) {
+        const id = quantityButton.dataset.quantity;
+        cart[id] = (cart[id] || 0) + Number(quantityButton.dataset.change);
+        if (cart[id] <= 0) delete cart[id];
+        saveCart();
+      }
+      if (removeButton) {
+        delete cart[removeButton.dataset.remove];
+        saveCart();
+      }
+    });
+    document.getElementById('cartOpen').addEventListener('click', () => setCartOpen(true));
+    document.getElementById('cartClose').addEventListener('click', () => setCartOpen(false));
+    document.getElementById('overlay').addEventListener('click', () => setCartOpen(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setCartOpen(false);
+        document.getElementById('checkoutModal').classList.remove('open');
+        accountModal.classList.remove('open');
+      }
+    });
+    const accountModal = document.getElementById('accountModal');
+    const accountContent = document.getElementById('accountContent');
+    let accountMode = 'signup';
+    let currentUser = null;
+    try { currentUser = JSON.parse(localStorage.getItem('common-goods-user') || 'null'); } catch { currentUser = null; }
+
+    function updateAccountButton() {
+      const label = document.querySelector('#accountButton .account-label');
+      label.textContent = currentUser ? currentUser.name.split(/\s+/)[0] : 'Account';
+      document.getElementById('accountButton').setAttribute('aria-label', currentUser ? `Account for ${currentUser.name}` : 'Account');
+    }
+
+    function renderAccount(mode = 'signup', error = '') {
+      accountMode = mode;
+      if (currentUser) {
+        accountContent.innerHTML = `<h2 id="accountTitle">Hello, ${currentUser.name.split(/\s+/)[0]}.</h2><p>You’re signed in as ${currentUser.email}.</p><button class="checkout-button" id="signOutButton" type="button">Sign out</button>`;
+        return;
+      }
+      const signingUp = mode === 'signup';
+      accountContent.innerHTML = `
+        <h2 id="accountTitle">${signingUp ? 'Make yourself at home.' : 'Welcome back.'}</h2>
+        <p>${signingUp ? 'Create an account to keep your details close.' : 'Sign in to your Common Goods account.'}</p>
+        <div class="account-note">Demo account only: saved in this browser, not on a server. Please don’t use a real password.</div>
+        <form class="checkout-form" id="accountForm">
+          ${signingUp ? '<label for="accountName">Your name<input id="accountName" name="name" autocomplete="name" required minlength="2" placeholder="Sam Taylor"></label>' : ''}
+          <label for="accountEmail">Email address<input id="accountEmail" name="email" type="email" autocomplete="email" required placeholder="sam@example.com"></label>
+          <label for="accountPassword">Password<input id="accountPassword" name="password" type="password" autocomplete="${signingUp ? 'new-password' : 'current-password'}" required minlength="8" placeholder="At least 8 characters"></label>
+          ${error ? `<p class="form-error" role="alert">${error}</p>` : ''}
+          <button class="checkout-button" type="submit">${signingUp ? 'Create account' : 'Sign in'}</button>
+        </form>
+        <p class="account-switch">${signingUp ? 'Already have an account?' : 'New around here?'} <button id="accountModeButton" type="button">${signingUp ? 'Sign in' : 'Create one'}</button></p>`;
+    }
+
+    async function hashPassword(password) {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
+      return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    document.getElementById('accountButton').addEventListener('click', () => {
+      renderAccount();
+      accountModal.classList.add('open');
+      const firstField = accountContent.querySelector('input');
+      if (firstField) firstField.focus();
+    });
+    document.getElementById('accountClose').addEventListener('click', () => accountModal.classList.remove('open'));
+    accountModal.addEventListener('click', event => {
+      if (event.target === accountModal) accountModal.classList.remove('open');
+    });
+    accountContent.addEventListener('click', event => {
+      if (event.target.id === 'accountModeButton') renderAccount(accountMode === 'signup' ? 'login' : 'signup');
+      if (event.target.id === 'signOutButton') {
+        currentUser = null;
+        localStorage.removeItem('common-goods-user');
+        updateAccountButton();
+        renderAccount('signup');
+      }
+    });
+    accountContent.addEventListener('submit', async event => {
+      if (event.target.id !== 'accountForm') return;
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const email = String(formData.get('email')).trim().toLowerCase();
+      const passwordHash = await hashPassword(String(formData.get('password')));
+      let accounts = {};
+      try { accounts = JSON.parse(localStorage.getItem('common-goods-accounts') || '{}') || {}; } catch { accounts = {}; }
+      if (accountMode === 'signup') {
+        if (accounts[email]) {
+          renderAccount('signup', 'An account with this email already exists. Sign in instead.');
+          return;
+        }
+        accounts[email] = { name: String(formData.get('name')).trim(), passwordHash };
+        localStorage.setItem('common-goods-accounts', JSON.stringify(accounts));
+        currentUser = { name: accounts[email].name, email };
+        localStorage.setItem('common-goods-user', JSON.stringify(currentUser));
+        updateAccountButton();
+        renderAccount();
+        showToast('Your demo account has been created.');
+        return;
+      }
+      if (!accounts[email] || accounts[email].passwordHash !== passwordHash) {
+        renderAccount('login', 'Email or password is incorrect.');
+        return;
+      }
+      currentUser = { name: accounts[email].name, email };
+      localStorage.setItem('common-goods-user', JSON.stringify(currentUser));
+      updateAccountButton();
+      renderAccount();
+      showToast('You’re signed in.');
+    });
+    updateAccountButton();
+    const checkoutModal = document.getElementById('checkoutModal');
+    document.getElementById('checkoutButton').addEventListener('click', () => {
+      setCartOpen(false);
+      checkoutModal.classList.add('open');
+      document.getElementById('customerName').focus();
+    });
+    document.getElementById('modalClose').addEventListener('click', () => checkoutModal.classList.remove('open'));
+    checkoutModal.addEventListener('click', event => {
+      if (event.target === checkoutModal) checkoutModal.classList.remove('open');
+    });
+    const checkoutContent = document.getElementById('checkoutContent');
+    const checkoutFormMarkup = checkoutContent.innerHTML;
+    checkoutContent.addEventListener('submit', event => {
+      if (event.target.id !== 'checkoutForm') return;
+      event.preventDefault();
+      const firstName = document.getElementById('customerName').value.trim().split(/\s+/)[0];
+      checkoutContent.innerHTML = `<div class="confirmation"><div class="confirmation-mark" aria-hidden="true">&#10003;</div><h2 id="checkoutTitle">Thanks, ${firstName}.</h2><p>Your sample order is confirmed. This demo checkout doesn't collect payment.</p><button class="checkout-button" id="doneButton" type="button">Back to shopping</button></div>`;
+      cart = {};
+      saveCart();
+    });
+    checkoutContent.addEventListener('click', event => {
+      if (event.target.closest('#doneButton')) {
+        checkoutModal.classList.remove('open');
+        checkoutContent.innerHTML = checkoutFormMarkup;
+      }
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
